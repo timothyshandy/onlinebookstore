@@ -25,6 +25,10 @@ class DatabaseConfig {
     public final static String DB_NAME = prop.getProperty("db.name");
     public final static String DB_USER_NAME = prop.getProperty("db.username");
     public final static String DB_PASSWORD = prop.getProperty("db.password");
-    public final static String CONNECTION_STRING = DB_HOST + ":" + DB_PORT + "/" + DB_NAME;
+
+
+	public final static String CONNECTION_STRING =
+        DB_HOST + ":" + DB_PORT + "/" + DB_NAME
+        + "?useSSL=false&allowPublicKeyRetrieval=true";
 
 }

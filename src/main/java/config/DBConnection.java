@@ -1,41 +1,33 @@
 package config;
 
-
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.SQLException;
 
 public class DBConnection {
 
-	private static Connection con;
+    public static Connection getCon() {
 
-	private DBConnection() {
-	}
-	
-	static {
+        Connection con = null;
 
-		
-		try {
+        try {
 
-			Class.forName(DatabaseConfig.DRIVER_NAME);
+            Class.forName("com.mysql.cj.jdbc.Driver");
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+            con = DriverManager.getConnection(
+                "jdbc:mysql://mysql-svc:3306/onlinebookstore?useSSL=false&allowPublicKeyRetrieval=true",
+                "root",
+                "root"
+            );
 
-		try {
-			
-		    con = DriverManager.getConnection(DatabaseConfig.CONNECTION_STRING, DatabaseConfig.DB_USER_NAME,
-                    DatabaseConfig.DB_PASSWORD);
-		} catch (SQLException e) {
+            System.out.println("MYSQL CONNECTION SUCCESS");
 
-			e.printStackTrace();
+        } catch(Exception e) {
 
-		}
+            System.out.println("MYSQL CONNECTION FAILED");
+            e.printStackTrace();
 
-	}// End of static block
+        }
 
-	public static Connection getCon() {
-		return con;
-	}
+        return con;
+    }
 }
