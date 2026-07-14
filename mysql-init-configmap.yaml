@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-init
+  namespace: bookstore
+data:
+  init.sql: |
+    CREATE DATABASE IF NOT EXISTS onlinebookstore;
+    USE onlinebookstore;
+
+    CREATE TABLE IF NOT EXISTS books(
+      barcode varchar(100) primary key,
+      name varchar(100),
+      author varchar(100),
+      price int,
+      quantity int
+    );
+
+    CREATE TABLE IF NOT EXISTS users(
+      username varchar(100) primary key,
+      password varchar(100),
+      firstname varchar(100),
+      lastname varchar(100),
+      address text,
+      phone varchar(100),
+      mailid varchar(100),
+      usertype int
+    );
+
+    INSERT INTO books VALUES
+    ('9780134190563','The Go Programming Language','Alan Donovan',400,8),
+    ('9780133053036','C++ Primer','Stanley Lippman',976,13);
+
+    INSERT INTO users VALUES
+    ('Admin','Admin','Mr','Admin','India','9999999999','admin@gmail.com',1),
+    ('demo','demo','Demo','User','India','9999999998','demo@gmail.com',2);
