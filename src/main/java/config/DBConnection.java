@@ -14,10 +14,10 @@ public class DBConnection {
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             con = DriverManager.getConnection(
-                "jdbc:mysql://mysql-svc:3306/onlinebookstore?useSSL=false&allowPublicKeyRetrieval=true",
-                "root",
-                "root"
-            );
+"jdbc:mysql://mysql-svc:3306/onlinebookstore?useSSL=false&allowPublicKeyRetrieval=true",
+"root",
+"root123"
+);
 
             System.out.println("MYSQL CONNECTION SUCCESS");
 
